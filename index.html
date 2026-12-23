@@ -170,3 +170,2368 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 8px 14px;
+      pointer-events: auto;
+      max-width: 760px;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.94);
+    }
+
+    .stamp-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .stamp-count {
+      color: var(--rpg-accent);
+      font-size: 1rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #1e293b;
+      border: 2px solid #64748b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ジャンルフィルター */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.88);
+      color: #e2e8f0;
+      border: 2px solid #64748b;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      border-color: #fff;
+    }
+
+    .filter-btn.active {
+      background: var(--rpg-accent);
+      color: #0f172a;
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+    }
+
+    /* 3D空間上のフローティングラベル */
+    #labels-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .spot-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #fff;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.15s, border-color 0.15s, background-color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* スタンプ取得済みのラベルスタイル */
+    .spot-label.stamped {
+      border-color: #fbbf24;
+      background: rgba(120, 53, 15, 0.95);
+    }
+
+    .spot-label:hover, .spot-label.selected {
+      transform: translate(-50%, -115%) scale(1.08);
+      border-color: var(--rpg-accent);
+      background: #1e293b;
+      z-index: 20;
+    }
+
+    .spot-label::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #fff transparent transparent transparent;
+    }
+
+    .spot-label.stamped::after {
+      border-color: #fbbf24 transparent transparent transparent;
+    }
+
+    /* 操作ガイド（左下） */
+    .controls-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 8;
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    /* 詳細モーダル（RPGステータスウィンドウ風） */
+    #detail-modal {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      width: calc(100% - 32px);
+      max-width: 430px;
+      max-height: 82vh;
+      overflow-y: auto;
+      z-index: 30;
+      padding: 16px;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
+    }
+
+    #detail-modal.open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px dashed #475569;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rpg-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 2px solid #94a3b8;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .close-btn:hover {
+      border-color: var(--rpg-red);
+      color: var(--rpg-red);
+    }
+
+    /* スタンプ押印アクションエリア */
+    .stamp-action-area {
+      margin-bottom: 12px;
+    }
+
+    .btn-stamp {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 11px;
+      border-radius: 10px;
+      border: 2px solid #fef08a;
+      box-shadow: 0 4px 0 #92400e;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-stamp:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    .btn-stamp.stamped {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #a7f3d0;
+      box-shadow: 0 4px 0 #065f46;
+    }
+
+    /* 所要時間ステータス枠 */
+    .access-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .access-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .access-icon {
+      font-size: 1.25rem;
+    }
+
+    .access-label {
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    .access-value {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--rpg-accent);
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 9px;
+      border-radius: 8px;
+      border-left: 3px solid var(--rpg-accent);
+    }
+
+    .info-list {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-youtube {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px;
+      border-radius: 8px;
+      border: 2px solid #fca5a5;
+      box-shadow: 0 4px 0 #991b1b;
+      transition: transform 0.1s;
+    }
+    .btn-youtube:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #991b1b;
+    }
+
+    .btn-gmap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #0284c7;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 4px 0 #075985;
+      transition: transform 0.1s;
+    }
+    .btn-gmap:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #075985;
+    }
+
+    .btn-review-jump {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #334155;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 0.83rem;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid var(--rpg-accent);
+      box-shadow: 0 4px 0 #1e293b;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s;
+    }
+    .btn-review-jump:hover {
+      background: #475569;
+    }
+    .btn-review-jump:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1e293b;
+    }
+
+    /* スタンプ押印時のポップアップ演出 */
+    #stamp-toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      border: 4px solid #fbbf24;
+      border-radius: 16px;
+      padding: 20px 28px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #stamp-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .toast-icon {
+      font-size: 3rem;
+      margin-bottom: 6px;
+      animation: bounce 0.6s ease infinite alternate;
+    }
+
+    .toast-title {
+      font-size: 1.25rem;
+      color: #fbbf24;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .toast-sub {
+      font-size: 0.85rem;
+      color: #f8fafc;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-6px); }
+    }
+
+    /* =====================================================================
+       クチコミ欄（マップ直下・RPG掲示板風）
+       ===================================================================== */
+    #reviews-section {
+      position: relative;
+      z-index: 15;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.12), transparent 55%),
+        linear-gradient(180deg, #163026 0%, #0f172a 24%, #0f172a 100%);
+      border-top: 4px solid var(--rpg-accent);
+      padding: 36px 14px 68px;
+    }
+
+    .reviews-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .reviews-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .reviews-header h2 {
+      font-size: 1.3rem;
+      color: var(--rpg-accent);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .reviews-header p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .reviews-panel {
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      color: #fef08a;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #475569;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 投稿フォーム */
+    .review-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .char-count {
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .char-count.near-limit {
+      color: var(--rpg-accent);
+      font-weight: 700;
+    }
+
+    .rpg-input,
+    .rpg-select,
+    .rpg-textarea {
+      width: 100%;
+      background: #0b1220;
+      color: #f8fafc;
+      border: 2px solid #64748b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .rpg-input:focus,
+    .rpg-select:focus,
+    .rpg-textarea:focus {
+      outline: none;
+      border-color: var(--rpg-accent);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+    }
+
+    .rpg-textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    /* 星評価ピッカー */
+    .star-picker-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0b1220;
+      border: 2px solid #64748b;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-size: 1.65rem;
+      line-height: 1;
+      padding: 2px 3px;
+      cursor: pointer;
+      transition: transform 0.12s, color 0.12s;
+    }
+
+    .star-btn.is-active {
+      color: var(--rpg-accent);
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    }
+
+    .star-btn:hover {
+      transform: scale(1.16);
+    }
+
+    .star-readout {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-review-submit {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 11px 26px;
+      border-radius: 10px;
+      border: 2px solid #fef08a;
+      box-shadow: 0 4px 0 #92400e;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn-review-submit:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-review-submit:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+    .btn-review-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .review-status {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      display: none;
+    }
+    .review-status.is-visible {
+      display: block;
+    }
+    .review-status.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--rpg-green);
+      color: #bbf7d0;
+    }
+    .review-status.is-error {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--rpg-red);
+      color: #fecaca;
+    }
+    .review-status.is-info {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--rpg-blue);
+      color: #bae6fd;
+    }
+
+    /* 件数・スポット別平均★サマリー */
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .total-reviews-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .total-reviews-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--rpg-accent);
+      line-height: 1;
+    }
+
+    .btn-refresh-reviews {
+      background: #334155;
+      color: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-refresh-reviews:hover:not(:disabled) {
+      border-color: var(--rpg-accent);
+      color: var(--rpg-accent);
+    }
+    .btn-refresh-reviews:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .spot-avg-heading {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .spot-averages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .spot-avg-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.12s;
+    }
+    .spot-avg-card:hover {
+      border-color: var(--rpg-accent);
+      transform: translateY(-1px);
+    }
+    .spot-avg-card.is-filtered {
+      border-color: var(--rpg-accent);
+      background: rgba(120, 53, 15, 0.45);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .spot-avg-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .spot-avg-score {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .spot-avg-stars {
+      color: var(--rpg-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .spot-avg-empty {
+      color: #64748b;
+      font-size: 0.76rem;
+    }
+
+    /* 一覧ヘッダー・フィルター表示 */
+    .reviews-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 2px dashed #475569;
+      margin-bottom: 14px;
+    }
+
+    .reviews-list-title {
+      font-size: 0.98rem;
+      color: #fef08a;
+    }
+
+    .filter-active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(120, 53, 15, 0.75);
+      border: 2px solid var(--rpg-accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .filter-clear-btn {
+      background: transparent;
+      border: none;
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* クチコミカード一覧 */
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: rgba(30, 41, 59, 0.82);
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .review-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .review-card-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-spot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      color: #0f172a;
+      background: var(--rpg-accent);
+    }
+
+    .review-stars {
+      font-size: 0.92rem;
+      color: var(--rpg-accent);
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    .review-nickname {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .review-body {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #f1f5f9;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--rpg-accent);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .reviews-placeholder {
+      text-align: center;
+      padding: 28px 16px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      background: rgba(15, 23, 42, 0.55);
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    .back-to-map-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .spot-averages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .title-bar {
+        flex-wrap: wrap;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      #detail-modal {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+      }
+      .controls-hint {
+        display: none;
+      }
+      .spot-averages-grid {
+        grid-template-columns: 1fr;
+      }
+      .rpg-input,
+      .rpg-select,
+      .rpg-textarea {
+        font-size: 16px;
+      }
+      .btn-review-submit {
+        width: 100%;
+      }
+      .reviews-panel {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3Dマップエリア（既存デザインそのまま） -->
+  <section id="map-section" aria-label="てしかが冒険マップ">
+    <!-- 3Dマップ描画エリア -->
+    <div id="canvas-container"></div>
+
+    <!-- 3D空間上のピン・ラベル表示エリア -->
+    <div id="labels-container"></div>
+
+    <!-- 上部ナビゲーションUI -->
+    <div id="header-ui">
+      <div class="rpg-box title-bar">
+        <div>
+          <h1 class="rpg-font">⚔️ てしかが冒険マップ</h1>
+          <p>弟子屈高校 地域みらい留学生向け 周辺探索ガイド</p>
+        </div>
+        <div class="header-actions">
+          <a href="#reviews-section" class="reset-cam-btn jump-reviews-btn rpg-font" id="jump-reviews-btn">
+            💬 クチコミ<span id="header-review-count"></span>
+          </a>
+          <button class="reset-cam-btn rpg-font" id="reset-cam">視点リセット</button>
+        </div>
+      </div>
+
+      <!-- スタンプラリー進捗バー -->
+      <div class="rpg-box stamp-progress-bar">
+        <div class="stamp-info rpg-font">
+          <span>💮 踏破スタンプ：</span>
+          <span class="stamp-count" id="stamp-count-text">0 / 9</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="stamp-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- ジャンル絞り込みボタン -->
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-category="all">🗺️ すべて</button>
+        <button class="filter-btn" data-category="stamped">💮 踏破済み</button>
+        <button class="filter-btn" data-category="base">🏰 拠点（高校）</button>
+        <button class="filter-btn" data-category="food">🍜 ご飯屋さん</button>
+        <button class="filter-btn" data-category="shop">🎒 スーパー</button>
+        <button class="filter-btn" data-category="conv">🏪 コンビニ</button>
+        <button class="filter-btn" data-category="public">🏛️ 役所・駅</button>
+      </div>
+    </div>
+
+    <!-- 操作ヒント -->
+    <div class="rpg-box controls-hint rpg-font">
+      🖱️ ドラッグで回転 / ホイールで拡大縮小 / 建物をクリックで詳細＆スタンプ押印
+    </div>
+
+    <!-- RPGステータスウィンドウ風 詳細パネル -->
+    <div id="detail-modal" class="rpg-box">
+      <div class="modal-header">
+        <div>
+          <span id="m-tag" class="rpg-tag rpg-font">【冒険の拠点】</span>
+          <h2 id="m-title" class="modal-title">北海道弟子屈高校</h2>
+        </div>
+        <button class="close-btn" id="close-modal">✕</button>
+      </div>
+
+      <!-- スタンプ押印ボタン -->
+      <div class="stamp-action-area">
+        <button id="m-stamp-btn" class="btn-stamp rpg-font">
+          💮 ここに行った！（スタンプを押す）
+        </button>
+      </div>
+
+      <div class="access-box" id="m-access-box">
+        <div class="access-item">
+          <span class="access-icon">🚶</span>
+          <div>
+            <div class="access-label">高校から徒歩</div>
+            <div class="access-value" id="m-walk">約10分</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <span class="access-icon">🚲</span>
+          <div>
+            <div class="access-label">高校から自転車</div>
+            <div class="access-value" id="m-bike">約4分</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="modal-desc" id="m-desc">
+        ここにスポットの説明文が入ります。
+      </p>
+
+      <div class="info-list">
+        <div>🕒 <strong>営業時間：</strong><span id="m-hours">9:00〜18:00</span></div>
+        <div>📍 <strong>住所：</strong><span id="m-address">北海道川上郡弟子屈町...</span></div>
+      </div>
+
+      <div class="action-buttons">
+        <!-- YouTube動画がある時だけ表示されるボタン -->
+        <a id="m-youtube" href="#" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+          ▶ 紹介動画を見る（YouTube）
+        </a>
+        <a id="m-gmap" href="#" target="_blank" rel="noopener noreferrer" class="btn-gmap">
+          🗺️ Googleマップでルートを見る
+        </a>
+        <button type="button" id="m-review-btn" class="btn-review-jump rpg-font">
+          💬 このスポットのクチコミを書く
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- スタンプ獲得時のポップアップ演出 -->
+  <div id="stamp-toast">
+    <div class="toast-icon" id="toast-icon">💮</div>
+    <div class="toast-title rpg-font" id="toast-title">スタンプ獲得！</div>
+    <div class="toast-sub" id="toast-sub">冒険の記録に刻まれた！</div>
+  </div>
+
+  <!-- クチコミ欄セクション -->
+  <section id="reviews-section" aria-labelledby="reviews-heading">
+    <div class="reviews-container">
+      <div class="rpg-box reviews-header">
+        <div>
+          <h2 id="reviews-heading" class="rpg-font">💬 冒険者のクチコミ掲示板</h2>
+          <p>訪れたスポットの感想やおすすめ情報を、次の留学生・旅人へ共有しよう！</p>
+        </div>
+        <a href="#map-section" class="reset-cam-btn rpg-font">▲ 3Dマップへ戻る</a>
+      </div>
+
+      <!-- 投稿フォーム -->
+      <div class="rpg-box reviews-panel">
+        <h3 class="panel-title rpg-font">✍️ クチコミを投稿する</h3>
+
+        <form id="review-form" class="review-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="review-spot" class="form-label">スポット</label>
+              <select id="review-spot" class="rpg-select" required></select>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label" id="star-picker-label">評価（★1〜5）</span>
+              <div class="star-picker-wrap">
+                <div class="star-picker" id="star-picker" role="radiogroup" aria-labelledby="star-picker-label">
+                  <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1つ星">★</button>
+                  <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2つ星">★</button>
+                  <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3つ星">★</button>
+                  <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4つ星">★</button>
+                  <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="true" aria-label="5つ星">★</button>
+                </div>
+                <span class="star-readout rpg-font" id="star-readout">★5 / 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="review-nickname" class="form-label">ニックネーム（20文字まで）</label>
+              <span class="char-count" id="nickname-count">0 / 20</span>
+            </div>
+            <input
+              type="text"
+              id="review-nickname"
+              class="rpg-input"
+              maxlength="20"
+              placeholder="例：てしかがの旅人"
+              autocomplete="nickname"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="review-body" class="form-label">クチコミ（300文字まで）</label>
+              <span class="char-count" id="body-count">0 / 300</span>
+            </div>
+            <textarea
+              id="review-body"
+              class="rpg-textarea"
+              maxlength="300"
+              rows="4"
+              placeholder="おすすめメニュー、雰囲気、行き方のコツなどを自由に書いてください！"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" id="review-submit" class="btn-review-submit rpg-font">
+              投稿する
+            </button>
+          </div>
+
+          <div id="review-status" class="review-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- 集計・平均★・新しい順の一覧 -->
+      <div class="rpg-box reviews-panel">
+        <div class="summary-top">
+          <div class="total-reviews-stat">
+            <span class="rpg-font">📚 貯まったクチコミ：</span>
+            <span class="total-reviews-num rpg-font" id="total-reviews-count">-</span>
+            <span>件</span>
+          </div>
+          <button type="button" id="refresh-reviews-btn" class="btn-refresh-reviews rpg-font">
+            🔄 最新に更新
+          </button>
+        </div>
+
+        <p class="spot-avg-heading">
+          スポットごとの平均★（クリックすると下のクチコミ一覧を絞り込めます）
+        </p>
+        <div id="spot-averages-grid" class="spot-averages-grid"></div>
+
+        <div class="reviews-list-header">
+          <h3 class="reviews-list-title rpg-font">🕒 新しい順のクチコミ一覧</h3>
+          <div id="review-filter-info" class="filter-active-chip" style="display: none;">
+            <span id="review-filter-label"></span>
+            <button type="button" id="review-filter-clear" class="filter-clear-btn">すべて表示</button>
+          </div>
+        </div>
+
+        <div id="reviews-list" class="reviews-list">
+          <div class="reviews-placeholder">クチコミを読み込み中です…</div>
+        </div>
+      </div>
+
+      <div class="back-to-map-wrap">
+        <a href="#map-section" class="reset-cam-btn rpg-font">▲ 3Dマップの上へ戻る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three.js ライブラリ読み込み -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    /**
+     * =========================================================================
+     * 【編集エリア】スポットデータ一覧
+     * ここを書き換えるだけで、お店の名前・時間・YouTube動画URL・位置を変更できます！
+     * =========================================================================
+     */
+    const SPOTS_DATA = [
+      {
+        id: "teshikaga-hs",
+        name: "北海道弟子屈高校",
+        category: "base",
+        rpgRole: "【冒険の拠点】マイホームタウン",
+        icon: "🏫",
+        color: 0xfbbf24, // ゴールド
+        tagColor: "#fbbf24",
+        x: -6,
+        z: 4,
+        walkTime: "スタート地点",
+        bikeTime: "スタート地点",
+        description: "君たちの新たな冒険が始まる拠点！自然豊かな環境で、地域とつながる学びや部活動が待っているぞ。まずはここから町の探索へ出かけよう！",
+        hours: "平日 8:00〜17:00",
+        address: "北海道川上郡弟子屈町美里3丁目4-1",
+        youtubeUrl: "https://www.youtube.com/results?search_query=%E5%BC%9F%E5%AD%90%E5%B1%88%E9%AB%98%E6%A0%A1",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=北海道弟子屈高等学校"
+      },
+      {
+        id: "teshikaga-ramen",
+        name: "弟子屈ラーメン 総本店",
+        category: "food",
+        rpgRole: "【酒場・食堂】体力全回復スポット",
+        icon: "🍜",
+        color: 0xf87171, // レッド
+        tagColor: "#f87171",
+        x: -13,
+        z: -5,
+        walkTime: "約18分",
+        bikeTime: "約6分",
+        description: "北海道を代表する人気ラーメン店の総本店！魚介しぼり醤油や濃厚味噌、行者ニンニク餃子など、部活帰りや休日のエネルギー補給に最強の一杯。",
+        hours: "11:00〜20:00（季節変動あり）",
+        address: "北海道川上郡弟子屈町摩周1丁目1-18",
+        youtubeUrl: "https://www.youtube.com/results?search_query=%E5%BC%9F%E5%AD%90%E5%B1%88%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E7%B7%8F%E6%9C%AC%E5%BA%97",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=弟子屈ラーメン総本店"
+      },
+      {
+        id: "mashu-cafe",
+        name: "摩周の街角カフェ＆食堂",
+        category: "food",
+        rpgRole: "【憩いの酒場】放課後スポット",
+        icon: "🍔",
+        color: 0xf87171,
+        tagColor: "#f87171",
+        x: 3,
+        z: -3,
+        walkTime: "約12分",
+        bikeTime: "約4分",
+        description: "地元食材を使ったランチやスイーツが楽しめるおしゃれな食堂。友人との作戦会議や、ちょっと一息つきたい放課後にぴったり！",
+        hours: "11:00〜18:00（水曜定休）",
+        address: "北海道川上郡弟子屈町中央エリア",
+        youtubeUrl: "",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=弟子屈町+ランチ"
+      },
+      {
+        id: "fukuhara",
+        name: "フクハラ 弟子屈店",
+        category: "shop",
+        rpgRole: "【道具屋】食料・日用品の調達",
+        icon: "🛒",
+        color: 0x4ade80, // グリーン
+        tagColor: "#4ade80",
+        x: -1,
+        z: 2,
+        walkTime: "約8分",
+        bikeTime: "約3分",
+        description: "高校から一番近い大型スーパー！お弁当、お菓子、ジュース、文房具や日用品まで何でも揃う。下宿生活や寮生活の強い味方。",
+        hours: "9:00〜21:00",
+        address: "北海道川上郡弟子屈町中央2丁目9",
+        youtubeUrl: "",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=フクハラ+弟子屈店"
+      },
+      {
+        id: "acoop",
+        name: "Aコープ ましゅう店",
+        category: "shop",
+        rpgRole: "【道具屋】地元新鮮食材",
+        icon: "🍎",
+        color: 0x4ade80,
+        tagColor: "#4ade80",
+        x: 6,
+        z: 5,
+        walkTime: "約15分",
+        bikeTime: "約5分",
+        description: "地元の新鮮な野菜や乳製品が並ぶスーパー。自炊にチャレンジしたい高校生は、ここで北海道ならではの食材をゲットしよう！",
+        hours: "9:30〜20:00",
+        address: "北海道川上郡弟子屈町朝日1丁目",
+        youtubeUrl: "",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=Aコープ+ましゅう店"
+      },
+      {
+        id: "seicomart",
+        name: "セイコーマート 弟子屈店",
+        category: "conv",
+        rpgRole: "【セーブポイント】北海道民の魂",
+        icon: "🏪",
+        color: 0x38bdf8, // スカイブルー
+        tagColor: "#38bdf8",
+        x: -3,
+        z: -4,
+        walkTime: "約10分",
+        bikeTime: "約3分",
+        description: "北海道といえばセコマ！店内調理「ホットシェフ」のカツ丼やフライドチキンは絶品。100円台のお惣菜も多く、お小遣いに優しい神スポット。",
+        hours: "6:00〜24:00",
+        address: "北海道川上郡弟子屈町中央エリア",
+        youtubeUrl: "https://www.youtube.com/results?search_query=%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%83%E3%83%88%E3%82%B7%E3%82%A7%E3%83%95",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=セイコーマート+弟子屈"
+      },
+      {
+        id: "seven-eleven",
+        name: "セブン-イレブン 弟子屈中央店",
+        category: "conv",
+        rpgRole: "【セーブポイント】24時間営業",
+        icon: "🏪",
+        color: 0x38bdf8,
+        tagColor: "#38bdf8",
+        x: 2,
+        z: 8,
+        walkTime: "約11分",
+        bikeTime: "約4分",
+        description: "24時間いつでも開いている安心の拠点。ATMやコピー機、ネット通販の受け取りなど、困った時はここに来れば解決！",
+        hours: "24時間営業",
+        address: "北海道川上郡弟子屈町中央エリア",
+        youtubeUrl: "",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=セブンイレブン+弟子屈"
+      },
+      {
+        id: "town-hall",
+        name: "弟子屈町役場",
+        category: "public",
+        rpgRole: "【王国のギルド】町の中心機関",
+        icon: "🏛️",
+        color: 0xc084fc, // パープル
+        tagColor: "#c084fc",
+        x: 0,
+        z: -9,
+        walkTime: "約15分",
+        bikeTime: "約5分",
+        description: "弟子屈町の行政の中心。住民票の手続きや、町民向けのサポート窓口がある場所。すぐ近くを流れる釧路川の景色も最高！",
+        hours: "平日 8:45〜17:30",
+        address: "北海道川上郡弟子屈町中央2丁目3-1",
+        youtubeUrl: "https://www.youtube.com/results?search_query=%E5%BC%9F%E5%AD%90%E5%B1%88%E7%94%BA",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=弟子屈町役場"
+      },
+      {
+        id: "mashu-station",
+        name: "JR摩周駅＆足湯",
+        category: "public",
+        rpgRole: "【旅の扉】鉄道＆温泉スポット",
+        icon: "🚂",
+        color: 0xc084fc,
+        tagColor: "#c084fc",
+        x: 13,
+        z: 1,
+        walkTime: "約22分",
+        bikeTime: "約7分",
+        description: "釧路や網走方面へ旅立つための玄関口！駅前には無料で入れる「ぽっぽ湯（足湯）」があり、冬でもポカポカ温まれる最高の癒やしスポット。",
+        hours: "駅窓口 7:00〜17:30 / 足湯は日中開放",
+        address: "北海道川上郡弟子屈町朝日1丁目",
+        youtubeUrl: "https://www.youtube.com/results?search_query=%E6%91%A9%E5%91%A8%E9%A7%85+%E8%B6%B3%E6%B9%AF",
+        gmapUrl: "https://www.google.com/maps/search/?api=1&query=摩周駅"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * スタンプラリー状態管理（localStorageでブラウザに保存）
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'teshikaga_rpg_stamps_v1';
+    let stampedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    function saveStamps() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stampedIds));
+    }
+
+    function isStamped(spotId) {
+      return stampedIds.includes(spotId);
+    }
+
+    function updateStampProgressUI() {
+      const total = SPOTS_DATA.length;
+      const count = stampedIds.length;
+      document.getElementById('stamp-count-text').textContent = `${count} / ${total}`;
+      const percent = total > 0 ? (count / total) * 100 : 0;
+      document.getElementById('stamp-progress-fill').style.width = `${percent}%`;
+    }
+
+    // スタンプ獲得トースト演出
+    let toastTimer = null;
+    function showStampToast(spotName, isComplete) {
+      const toast = document.getElementById('stamp-toast');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const subEl = document.getElementById('toast-sub');
+
+      if (isComplete) {
+        iconEl.textContent = '👑';
+        titleEl.textContent = '全エリア完全踏破！！';
+        subEl.textContent = '君は立派な弟子屈マスターだ！';
+      } else {
+        iconEl.textContent = '💮';
+        titleEl.textContent = 'スタンプ獲得！';
+        subEl.textContent = `「${spotName}」を踏破した！`;
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 3Dワールドマップの構築（Three.js）
+     * =========================================================================
+     */
+    const container = document.getElementById('canvas-container');
+    const labelsContainer = document.getElementById('labels-container');
+
+    function getMapSize() {
+      return {
+        width: container.clientWidth || window.innerWidth,
+        height: container.clientHeight || window.innerHeight
+      };
+    }
+
+    const initialSize = getMapSize();
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+    scene.fog = new THREE.FogExp2(0x87ceeb, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(45, initialSize.width / initialSize.height, 0.1, 1000);
+    const defaultCamPos = new THREE.Vector3(0, 26, 30);
+    camera.position.copy(defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(initialSize.width, initialSize.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2.2;
+    controls.minDistance = 12;
+    controls.maxDistance = 55;
+    controls.target.set(0, 0, 0);
+
+    // ライティング
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
+    dirLight.position.set(20, 35, 20);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 0.5;
+    dirLight.shadow.camera.far = 100;
+    const d = 30;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    // --- 地形（RPGフィールドの島・大地）の作成 ---
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    const groundGeo = new THREE.CylinderGeometry(28, 26, 2, 32);
+    const groundMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.position.y = -1;
+    ground.receiveShadow = true;
+    worldGroup.add(ground);
+
+    const dirtGeo = new THREE.CylinderGeometry(26, 23, 2.5, 32);
+    const dirtMat = new THREE.MeshLambertMaterial({ color: 0x92400e });
+    const dirt = new THREE.Mesh(dirtGeo, dirtMat);
+    dirt.position.y = -3.2;
+    worldGroup.add(dirt);
+
+    // 釧路川
+    const riverGeo = new THREE.BoxGeometry(52, 0.15, 3.2);
+    const riverMat = new THREE.MeshLambertMaterial({ color: 0x0ea5e9 });
+    const river = new THREE.Mesh(riverGeo, riverMat);
+    river.position.set(0, 0.05, -2);
+    river.rotation.y = 0.18;
+    river.receiveShadow = true;
+    worldGroup.add(river);
+
+    // 橋
+    function createBridge(x, z, rotY) {
+      const bridgeGroup = new THREE.Group();
+      const deckGeo = new THREE.BoxGeometry(2.4, 0.3, 4.2);
+      const woodMat = new THREE.MeshLambertMaterial({ color: 0xb45309 });
+      const deck = new THREE.Mesh(deckGeo, woodMat);
+      deck.position.y = 0.25;
+      deck.castShadow = true;
+      bridgeGroup.add(deck);
+
+      const railGeo = new THREE.BoxGeometry(0.2, 0.6, 4.2);
+      const railL = new THREE.Mesh(railGeo, woodMat);
+      railL.position.set(-1.1, 0.5, 0);
+      const railR = new THREE.Mesh(railGeo, woodMat);
+      railR.position.set(1.1, 0.5, 0);
+      bridgeGroup.add(railL, railR);
+
+      bridgeGroup.position.set(x, 0, z);
+      bridgeGroup.rotation.y = rotY;
+      worldGroup.add(bridgeGroup);
+    }
+    createBridge(-4, -1.3, 0.18);
+    createBridge(8, -3.4, 0.18);
+
+    // 道路
+    function createRoad(x, z, w, d, rotY = 0) {
+      const roadGeo = new THREE.BoxGeometry(w, 0.08, d);
+      const roadMat = new THREE.MeshLambertMaterial({ color: 0xfef3c7 });
+      const road = new THREE.Mesh(roadGeo, roadMat);
+      road.position.set(x, 0.04, z);
+      road.rotation.y = rotY;
+      road.receiveShadow = true;
+      worldGroup.add(road);
+    }
+    createRoad(-2, 3, 18, 1.4, -0.1);
+    createRoad(-3.5, 0, 1.4, 16, 0.18);
+    createRoad(8, -1, 1.4, 12, 0.18);
+
+    // 山々
+    function createMountain(x, z, radius, height) {
+      const mGroup = new THREE.Group();
+      const coneGeo = new THREE.ConeGeometry(radius, height, 7);
+      const coneMat = new THREE.MeshLambertMaterial({ color: 0x15803d });
+      const cone = new THREE.Mesh(coneGeo, coneMat);
+      cone.position.y = height / 2;
+      cone.castShadow = true;
+      mGroup.add(cone);
+
+      const snowGeo = new THREE.ConeGeometry(radius * 0.35, height * 0.35, 7);
+      const snowMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      const snow = new THREE.Mesh(snowGeo, snowMat);
+      snow.position.y = height * 0.83;
+      mGroup.add(snow);
+
+      mGroup.position.set(x, 0, z);
+      worldGroup.add(mGroup);
+    }
+    createMountain(-18, -16, 5.5, 8);
+    createMountain(-11, -19, 4.5, 6.5);
+    createMountain(16, -15, 6, 9);
+
+    // 木々
+    function createTree(x, z) {
+      const tree = new THREE.Group();
+      const trunkGeo = new THREE.CylinderGeometry(0.2, 0.3, 1, 6);
+      const trunkMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
+      const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+      trunk.position.y = 0.5;
+      tree.add(trunk);
+
+      const leavesGeo = new THREE.ConeGeometry(1.1, 2.5, 6);
+      const leavesMat = new THREE.MeshLambertMaterial({ color: 0x166534 });
+      const leaves = new THREE.Mesh(leavesGeo, leavesMat);
+      leaves.position.y = 2.0;
+      leaves.castShadow = true;
+      tree.add(leaves);
+
+      tree.position.set(x, 0, z);
+      worldGroup.add(tree);
+    }
+
+    const treeCoords = [
+      [-16, 8], [-18, 2], [-14, 13], [-9, 14], [9, 13], [16, 10],
+      [18, -6], [11, -11], [-7, -12], [-20, -8], [15, 6], [-11, 8]
+    ];
+    treeCoords.forEach(([tx, tz]) => createTree(tx, tz));
+
+    // 温泉の湯気
+    const steams = [];
+    function createSteam(x, z) {
+      const geo = new THREE.SphereGeometry(0.35, 8, 8);
+      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.65 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, 0.5 + Math.random() * 2, z);
+      mesh.userData = { baseY: 0.5, speed: 0.015 + Math.random() * 0.01, offset: Math.random() * 10 };
+      worldGroup.add(mesh);
+      steams.push(mesh);
+    }
+    for (let i = 0; i < 6; i++) {
+      createSteam(13 + (Math.random() - 0.5), 2.5 + (Math.random() - 0.5));
+      createSteam(-14 + (Math.random() - 0.5), -13 + (Math.random() - 0.5));
+    }
+
+    /**
+     * =========================================================================
+     * スポット（建物＆クリスタルマーカー）の3D生成とHTMLラベル紐付け
+     * =========================================================================
+     */
+    const spotObjects = [];
+    const spotEntries = [];
+
+    function updateLabelAppearance(entry) {
+      const stamped = isStamped(entry.data.id);
+      entry.labelEl.classList.toggle('stamped', stamped);
+      const badge = stamped ? '💮 ' : '';
+      entry.labelEl.innerHTML = '';
+      const iconSpan = document.createElement('span');
+      iconSpan.textContent = `${badge}${entry.data.icon}`;
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = entry.data.name;
+      entry.labelEl.appendChild(iconSpan);
+      entry.labelEl.appendChild(nameSpan);
+    }
+
+    SPOTS_DATA.forEach((spot) => {
+      const group = new THREE.Group();
+      group.position.set(spot.x, 0, spot.z);
+
+      // 足元の魔法陣リング
+      const ringGeo = new THREE.RingGeometry(1.1, 1.4, 24);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: spot.color,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.85
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.06;
+      group.add(ring);
+
+      // 建物本体
+      const bMat = new THREE.MeshLambertMaterial({ color: spot.color });
+
+      if (spot.category === 'base') {
+        const mainBox = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.6, 1.6), bMat);
+        mainBox.position.y = 0.8;
+        mainBox.castShadow = true;
+        group.add(mainBox);
+
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(2.1, 0.9, 4),
+          new THREE.MeshLambertMaterial({ color: 0xb45309 })
+        );
+        roof.position.y = 2.05;
+        roof.rotation.y = Math.PI / 4;
+        group.add(roof);
+      } else {
+        const box = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.3, 1.7), bMat);
+        box.position.y = 0.65;
+        box.castShadow = true;
+        group.add(box);
+
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(1.4, 0.7, 4),
+          new THREE.MeshLambertMaterial({ color: 0xf8fafc })
+        );
+        roof.position.y = 1.65;
+        roof.rotation.y = Math.PI / 4;
+        group.add(roof);
+      }
+
+      // クリスタルマーカー
+      const crystalGeo = new THREE.OctahedronGeometry(0.45, 0);
+      const crystalMat = new THREE.MeshLambertMaterial({
+        color: spot.color,
+        emissive: spot.color,
+        emissiveIntensity: 0.4
+      });
+      const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+      crystal.position.y = spot.category === 'base' ? 3.2 : 2.6;
+      group.add(crystal);
+
+      worldGroup.add(group);
+
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.userData = { spotId: spot.id };
+          spotObjects.push(child);
+        }
+      });
+
+      // HTMLフローティングラベル作成
+      const labelEl = document.createElement('div');
+      labelEl.className = 'spot-label';
+      labelEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectSpot(spot.id);
+      });
+      labelsContainer.appendChild(labelEl);
+
+      const entry = {
+        data: spot,
+        group: group,
+        crystal: crystal,
+        ring: ring,
+        labelEl: labelEl,
+        visible: true
+      };
+
+      updateLabelAppearance(entry);
+      spotEntries.push(entry);
+    });
+
+    // 初回の進捗ゲージ反映
+    updateStampProgressUI();
+
+    /**
+     * =========================================================================
+     * インタラクション（クリック判定・詳細モーダル表示・スタンプ押印・フィルター）
+     * =========================================================================
+     */
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const moveDist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (moveDist > 6) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(spotObjects);
+
+      if (intersects.length > 0) {
+        const hitSpotId = intersects[0].object.userData.spotId;
+        if (hitSpotId) {
+          selectSpot(hitSpotId);
+        }
+      }
+    });
+
+    const modal = document.getElementById('detail-modal');
+    const stampBtn = document.getElementById('m-stamp-btn');
+    let selectedSpotId = null;
+
+    function updateModalStampButton(spotId) {
+      if (isStamped(spotId)) {
+        stampBtn.classList.add('stamped');
+        stampBtn.innerHTML = '✅ 踏破済み！（クリックで解除）';
+      } else {
+        stampBtn.classList.remove('stamped');
+        stampBtn.innerHTML = '💮 ここに行った！（スタンプを押す）';
+      }
+    }
+
+    function selectSpot(spotId) {
+      const entry = spotEntries.find((item) => item.data.id === spotId);
+      if (!entry || !entry.visible) return;
+
+      selectedSpotId = spotId;
+      const d = entry.data;
+
+      spotEntries.forEach((item) => {
+        item.labelEl.classList.toggle('selected', item.data.id === spotId);
+      });
+
+      const tagEl = document.getElementById('m-tag');
+      tagEl.textContent = d.rpgRole;
+      tagEl.style.backgroundColor = d.tagColor;
+
+      document.getElementById('m-title').textContent = `${d.icon} ${d.name}`;
+      document.getElementById('m-walk').textContent = d.walkTime;
+      document.getElementById('m-bike').textContent = d.bikeTime;
+      document.getElementById('m-desc').textContent = d.description;
+      document.getElementById('m-hours').textContent = d.hours;
+      document.getElementById('m-address').textContent = d.address;
+      document.getElementById('m-gmap').href = d.gmapUrl;
+
+      updateModalStampButton(spotId);
+
+      const ytBtn = document.getElementById('m-youtube');
+      if (d.youtubeUrl && d.youtubeUrl.trim() !== "") {
+        ytBtn.href = d.youtubeUrl;
+        ytBtn.style.display = 'flex';
+      } else {
+        ytBtn.style.display = 'none';
+      }
+
+      modal.classList.add('open');
+    }
+
+    // スタンプ押印ボタンのクリック処理
+    stampBtn.addEventListener('click', () => {
+      if (!selectedSpotId) return;
+      const entry = spotEntries.find((item) => item.data.id === selectedSpotId);
+      if (!entry) return;
+
+      if (isStamped(selectedSpotId)) {
+        // スタンプ解除
+        stampedIds = stampedIds.filter((id) => id !== selectedSpotId);
+      } else {
+        // スタンプ獲得
+        stampedIds.push(selectedSpotId);
+        const isComplete = stampedIds.length === SPOTS_DATA.length;
+        showStampToast(entry.data.name, isComplete);
+      }
+
+      saveStamps();
+      updateStampProgressUI();
+      updateModalStampButton(selectedSpotId);
+      updateLabelAppearance(entry);
+    });
+
+    // 詳細モーダルからクチコミ欄へジャンプ（該当スポットを選択状態にする）
+    document.getElementById('m-review-btn').addEventListener('click', () => {
+      const reviewSection = document.getElementById('reviews-section');
+      const spotSelect = document.getElementById('review-spot');
+      if (selectedSpotId) {
+        const entry = spotEntries.find((item) => item.data.id === selectedSpotId);
+        if (entry && spotSelect) {
+          spotSelect.value = entry.data.name;
+        }
+      }
+      if (reviewSection) {
+        reviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // モーダルを閉じる
+    document.getElementById('close-modal').addEventListener('click', () => {
+      modal.classList.remove('open');
+      selectedSpotId = null;
+      spotEntries.forEach((item) => item.labelEl.classList.remove('selected'));
+    });
+
+    // 視点リセットボタン
+    document.getElementById('reset-cam').addEventListener('click', () => {
+      camera.position.copy(defaultCamPos);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    });
+
+    // ジャンル絞り込みフィルター
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cat = btn.dataset.category;
+        spotEntries.forEach((entry) => {
+          let isMatch = false;
+          if (cat === 'all') {
+            isMatch = true;
+          } else if (cat === 'stamped') {
+            isMatch = isStamped(entry.data.id);
+          } else {
+            isMatch = entry.data.category === cat;
+          }
+
+          entry.visible = isMatch;
+          entry.group.visible = isMatch;
+          entry.labelEl.style.display = isMatch ? 'flex' : 'none';
+        });
+
+        if (selectedSpotId) {
+          const current = spotEntries.find((i) => i.data.id === selectedSpotId);
+          if (current && !current.visible) {
+            modal.classList.remove('open');
+            selectedSpotId = null;
+          }
+        }
+      });
+    });
+
+    /**
+     * =========================================================================
+     * アニメーションループ＆3D座標→2D画面座標の同期
+     * =========================================================================
+     */
+    const clock = new THREE.Clock();
+    const tempV = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      const mapSize = getMapSize();
+
+      spotEntries.forEach((entry, idx) => {
+        if (!entry.visible) return;
+        const baseHeight = entry.data.category === 'base' ? 3.2 : 2.6;
+        entry.crystal.rotation.y = elapsed * 2 + idx;
+        entry.crystal.position.y = baseHeight + Math.sin(elapsed * 3 + idx) * 0.18;
+
+        // 選択中またはスタンプ済みは魔法陣リングを演出
+        if (entry.data.id === selectedSpotId) {
+          const scale = 1.15 + Math.sin(elapsed * 6) * 0.1;
+          entry.ring.scale.set(scale, scale, 1);
+        } else {
+          entry.ring.scale.set(1, 1, 1);
+        }
+
+        tempV.set(entry.data.x, baseHeight + 0.7, entry.data.z);
+        tempV.project(camera);
+
+        if (tempV.z > 1) {
+          entry.labelEl.style.display = 'none';
+        } else {
+          entry.labelEl.style.display = 'flex';
+          const x = (tempV.x * 0.5 + 0.5) * mapSize.width;
+          const y = (-(tempV.y * 0.5) + 0.5) * mapSize.height;
+          entry.labelEl.style.left = `${x}px`;
+          entry.labelEl.style.top = `${y}px`;
+        }
+      });
+
+      steams.forEach((s) => {
+        s.position.y += s.userData.speed;
+        s.scale.setScalar(1 + Math.sin(elapsed * 2 + s.userData.offset) * 0.2);
+        if (s.position.y > 3.2) {
+          s.position.y = s.userData.baseY;
+        }
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      const size = getMapSize();
+      camera.aspect = size.width / size.height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(size.width, size.height);
+    });
+
+    animate();
+
+    /**
+     * =========================================================================
+     * クチコミ機能（Supabase map_reviews テーブル連携）
+     * =========================================================================
+     */
+    (function initReviews() {
+      const SUPABASE_URL = 'https://jrywpzoxmsyncsevvnmd.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KS1JmnIptaneelAdDAWKvw_aH0PoSuV';
+      const REVIEWS_TABLE = 'map_reviews';
+
+      const form = document.getElementById('review-form');
+      const spotSelect = document.getElementById('review-spot');
+      const starPicker = document.getElementById('star-picker');
+      const starButtons = Array.from(starPicker.querySelectorAll('.star-btn'));
+      const starReadout = document.getElementById('star-readout');
+      const nicknameInput = document.getElementById('review-nickname');
+      const bodyInput = document.getElementById('review-body');
+      const nicknameCount = document.getElementById('nickname-count');
+      const bodyCount = document.getElementById('body-count');
+      const submitBtn = document.getElementById('review-submit');
+      const statusEl = document.getElementById('review-status');
+      const totalCountEl = document.getElementById('total-reviews-count');
+      const headerReviewCountEl = document.getElementById('header-review-count');
+      const averagesGridEl = document.getElementById('spot-averages-grid');
+      const listEl = document.getElementById('reviews-list');
+      const refreshBtn = document.getElementById('refresh-reviews-btn');
+      const filterInfoEl = document.getElementById('review-filter-info');
+      const filterLabelEl = document.getElementById('review-filter-label');
+      const filterClearBtn = document.getElementById('review-filter-clear');
+
+      const spotMetaMap = new Map();
+      SPOTS_DATA.forEach((spot) => {
+        spotMetaMap.set(spot.name, spot);
+        const opt = document.createElement('option');
+        opt.value = spot.name;
+        opt.textContent = `${spot.icon} ${spot.name}`;
+        spotSelect.appendChild(opt);
+      });
+
+      let selectedStars = 5;
+      let allReviews = [];
+      let activeSpotFilter = null;
+      let isSubmitting = false;
+
+      // Supabase クライアント初期化
+      const supabaseClient =
+        window.supabase && typeof window.supabase.createClient === 'function'
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+          : null;
+
+      function setStatus(type, message) {
+        statusEl.className = 'review-status';
+        if (!message) {
+          statusEl.textContent = '';
+          return;
+        }
+        statusEl.classList.add('is-visible', `is-${type}`);
+        statusEl.textContent = message;
+      }
+
+      function renderStarsText(count) {
+        const safe = Math.max(0, Math.min(5, Math.round(count)));
+        return '★'.repeat(safe) + '☆'.repeat(5 - safe);
+      }
+
+      function updateStarUI(previewValue = null) {
+        const activeVal = previewValue !== null ? previewValue : selectedStars;
+        starButtons.forEach((btn) => {
+          const val = Number(btn.dataset.value);
+          btn.classList.toggle('is-active', val <= activeVal);
+          btn.setAttribute('aria-checked', String(val === selectedStars));
+        });
+        starReadout.textContent = `★${selectedStars} / 5`;
+      }
+
+      starButtons.forEach((btn, idx) => {
+        const val = Number(btn.dataset.value);
+        btn.addEventListener('click', () => {
+          selectedStars = val;
+          updateStarUI();
+        });
+        btn.addEventListener('mouseenter', () => updateStarUI(val));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const next = Math.min(5, val + 1);
+            selectedStars = next;
+            updateStarUI();
+            starButtons[next - 1].focus();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const prev = Math.max(1, val - 1);
+            selectedStars = prev;
+            updateStarUI();
+            starButtons[prev - 1].focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            selectedStars = 1;
+            updateStarUI();
+            starButtons[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            selectedStars = 5;
+            updateStarUI();
+            starButtons[4].focus();
+          }
+        });
+      });
+
+      starPicker.addEventListener('mouseleave', () => updateStarUI());
+      updateStarUI();
+
+      function updateCharCounts() {
+        const nickLen = nicknameInput.value.length;
+        const bodyLen = bodyInput.value.length;
+        nicknameCount.textContent = `${nickLen} / 20`;
+        bodyCount.textContent = `${bodyLen} / 300`;
+        nicknameCount.classList.toggle('near-limit', nickLen >= 18);
+        bodyCount.classList.toggle('near-limit', bodyLen >= 270);
+      }
+
+      nicknameInput.addEventListener('input', updateCharCounts);
+      bodyInput.addEventListener('input', updateCharCounts);
+      updateCharCounts();
+
+      function formatDateTime(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function renderAverages() {
+        const stats = new Map();
+        SPOTS_DATA.forEach((s) => stats.set(s.name, { sum: 0, count: 0 }));
+
+        allReviews.forEach((row) => {
+          const score = Number(row.stars);
+          if (!Number.isFinite(score) || score < 1 || score > 5) return;
+          if (!stats.has(row.spot)) {
+            stats.set(row.spot, { sum: 0, count: 0 });
+          }
+          const entry = stats.get(row.spot);
+          entry.sum += score;
+          entry.count += 1;
+        });
+
+        averagesGridEl.innerHTML = '';
+
+        SPOTS_DATA.forEach((spot) => {
+          const st = stats.get(spot.name) || { sum: 0, count: 0 };
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'spot-avg-card';
+          if (activeSpotFilter === spot.name) {
+            card.classList.add('is-filtered');
+          }
+          card.addEventListener('click', () => {
+            activeSpotFilter = activeSpotFilter === spot.name ? null : spot.name;
+            renderAverages();
+            renderReviewsList();
+          });
+
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'spot-avg-name';
+          nameDiv.textContent = `${spot.icon} ${spot.name}`;
+
+          const scoreDiv = document.createElement('div');
+          scoreDiv.className = 'spot-avg-score';
+
+          if (st.count > 0) {
+            const avg = st.sum / st.count;
+            const starsSpan = document.createElement('span');
+            starsSpan.className = 'spot-avg-stars';
+            starsSpan.textContent = renderStarsText(avg);
+
+            const numSpan = document.createElement('span');
+            numSpan.textContent = `${avg.toFixed(1)}（${st.count}件）`;
+
+            scoreDiv.appendChild(starsSpan);
+            scoreDiv.appendChild(numSpan);
+          } else {
+            const emptySpan = document.createElement('span');
+            emptySpan.className = 'spot-avg-empty';
+            emptySpan.textContent = 'まだ投稿なし（0件）';
+            scoreDiv.appendChild(emptySpan);
+          }
+
+          card.appendChild(nameDiv);
+          card.appendChild(scoreDiv);
+          averagesGridEl.appendChild(card);
+        });
+      }
+
+      function renderReviewsList() {
+        listEl.innerHTML = '';
+
+        if (activeSpotFilter) {
+          filterInfoEl.style.display = 'inline-flex';
+          filterLabelEl.textContent = `絞り込み中：${activeSpotFilter}`;
+        } else {
+          filterInfoEl.style.display = 'none';
+        }
+
+        const filtered = activeSpotFilter
+          ? allReviews.filter((r) => r.spot === activeSpotFilter)
+          : allReviews;
+
+        if (filtered.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'reviews-placeholder';
+          emptyDiv.textContent = activeSpotFilter
+            ? `「${activeSpotFilter}」のクチコミはまだありません。最初の投稿者になってみよう！`
+            : 'まだクチコミがありません。最初の冒険者として投稿してみよう！';
+          listEl.appendChild(emptyDiv);
+          return;
+        }
+
+        filtered.forEach((row) => {
+          const card = document.createElement('article');
+          card.className = 'review-card';
+
+          const head = document.createElement('div');
+          head.className = 'review-card-head';
+
+          const left = document.createElement('div');
+          left.className = 'review-card-left';
+
+          const spotMeta = spotMetaMap.get(row.spot);
+          const spotTag = document.createElement('span');
+          spotTag.className = 'review-spot-tag';
+          spotTag.textContent = spotMeta ? `${spotMeta.icon} ${row.spot}` : (row.spot || 'スポット');
+          if (spotMeta && spotMeta.tagColor) {
+            spotTag.style.backgroundColor = spotMeta.tagColor;
+          }
+
+          const score = Math.max(1, Math.min(5, Math.round(Number(row.stars) || 0)));
+          const starsEl = document.createElement('span');
+          starsEl.className = 'review-stars';
+          starsEl.textContent = `${renderStarsText(score)} ${score}`;
+
+          const nickEl = document.createElement('span');
+          nickEl.className = 'review-nickname';
+          nickEl.textContent = row.nickname || '名無し';
+
+          left.appendChild(spotTag);
+          left.appendChild(starsEl);
+          left.appendChild(nickEl);
+          head.appendChild(left);
+
+          const dateStr = formatDateTime(row.created_at);
+          if (dateStr) {
+            const dateEl = document.createElement('time');
+            dateEl.className = 'review-date';
+            dateEl.textContent = dateStr;
+            head.appendChild(dateEl);
+          }
+
+          const bodyEl = document.createElement('p');
+          bodyEl.className = 'review-body';
+          bodyEl.textContent = row.body || '';
+
+          card.appendChild(head);
+          card.appendChild(bodyEl);
+          listEl.appendChild(card);
+        });
+      }
+
+      function updateCountsUI() {
+        const count = allReviews.length;
+        totalCountEl.textContent = String(count);
+        headerReviewCountEl.textContent = `（${count}）`;
+      }
+
+      function isMissingColumnError(error, colName) {
+        if (!error) return false;
+        const msg = (error.message || '').toLowerCase();
+        return (
+          (error.code === '42703' || error.code === 'PGRST204' || msg.includes('column')) &&
+          msg.includes(colName.toLowerCase())
+        );
+      }
+
+      async function queryReviewsNewestFirst() {
+        // 1) created_at 降順で取得
+        let res = await supabaseClient
+          .from(REVIEWS_TABLE)
+          .select('spot, stars, nickname, body, created_at')
+          .order('created_at', { ascending: false });
+
+        if (!res.error) return res;
+        if (!isMissingColumnError(res.error, 'created_at')) return res;
+
+        // 2) created_at 列がない場合は id 降順で取得
+        res = await supabaseClient
+          .from(REVIEWS_TABLE)
+          .select('spot, stars, nickname, body, id')
+          .order('id', { ascending: false });
+
+        if (!res.error) return res;
+        if (!isMissingColumnError(res.error, 'id')) return res;
+
+        // 3) 上記2列ともない場合は基本4列のみ取得し逆順表示
+        res = await supabaseClient
+          .from(REVIEWS_TABLE)
+          .select('spot, stars, nickname, body');
+
+        if (!res.error && Array.isArray(res.data)) {
+          return { data: res.data.slice().reverse(), error: null };
+        }
+        return res;
+      }
+
+      async function loadReviews() {
+        if (!supabaseClient) {
+          totalCountEl.textContent = '-';
+          averagesGridEl.innerHTML = '';
+          listEl.innerHTML = '';
+          const errDiv = document.createElement('div');
+          errDiv.className = 'reviews-placeholder';
+          errDiv.textContent = 'Supabaseライブラリの読み込みに失敗しました。通信状況を確認してページを再読み込みしてください。';
+          listEl.appendChild(errDiv);
+          renderAverages();
+          return;
+        }
+
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '読み込み中…';
+
+        try {
+          const { data, error } = await queryReviewsNewestFirst();
+          if (error) throw error;
+
+          allReviews = Array.isArray(data) ? data : [];
+          updateCountsUI();
+          renderAverages();
+          renderReviewsList();
+        } catch (err) {
+          console.error('クチコミ取得エラー:', err);
+          totalCountEl.textContent = '-';
+          headerReviewCountEl.textContent = '';
+          renderAverages();
+          listEl.innerHTML = '';
+          const errDiv = document.createElement('div');
+          errDiv.className = 'reviews-placeholder';
+          errDiv.textContent = `クチコミの取得に失敗しました（${err && err.message ? err.message : '通信エラー'}）。Supabaseのテーブル名「map_reviews」やRLSのSELECT許可設定をご確認ください。`;
+          listEl.appendChild(errDiv);
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '🔄 最新に更新';
+        }
+      }
+
+      filterClearBtn.addEventListener('click', () => {
+        activeSpotFilter = null;
+        renderAverages();
+        renderReviewsList();
+      });
+
+      refreshBtn.addEventListener('click', loadReviews);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        if (!supabaseClient) {
+          setStatus('error', 'Supabaseに接続できません。通信状況を確認して再読み込みしてください。');
+          return;
+        }
+
+        const spot = spotSelect.value;
+        const stars = Number(selectedStars);
+        const nickname = nicknameInput.value.trim();
+        const body = bodyInput.value.trim();
+
+        if (!spotMetaMap.has(spot)) {
+          setStatus('error', 'スポットを選択してください。');
+          spotSelect.focus();
+          return;
+        }
+        if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+          setStatus('error', '評価を★1〜5の中から選んでください。');
+          return;
+        }
+        if (nickname.length === 0) {
+          setStatus('error', 'ニックネームを入力してください（20文字まで）。');
+          nicknameInput.focus();
+          return;
+        }
+        if (nickname.length > 20) {
+          setStatus('error', 'ニックネームは20文字以内で入力してください。');
+          nicknameInput.focus();
+          return;
+        }
+        if (body.length === 0) {
+          setStatus('error', 'クチコミを入力してください（300文字まで）。');
+          bodyInput.focus();
+          return;
+        }
+        if (body.length > 300) {
+          setStatus('error', 'クチコミは300文字以内で入力してください。');
+          bodyInput.focus();
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中…';
+        setStatus('info', 'Supabaseへ投稿を保存しています…');
+
+        try {
+          const { error } = await supabaseClient
+            .from(REVIEWS_TABLE)
+            .insert([{ spot, stars, nickname, body }]);
+
+          if (error) throw error;
+
+          nicknameInput.value = '';
+          bodyInput.value = '';
+          selectedStars = 5;
+          updateStarUI();
+          updateCharCounts();
+
+          setStatus('success', `「${spot}」へのクチコミを投稿しました！`);
+          await loadReviews();
+        } catch (err) {
+          console.error('クチコミ投稿エラー:', err);
+          setStatus(
+            'error',
+            `投稿に失敗しました（${err && err.message ? err.message : '通信エラー'}）。map_reviewsテーブルの列（spot, stars, nickname, body）とRLSのINSERT許可設定をご確認ください。`
+          );
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '投稿する';
+        }
+      });
+
+      renderAverages();
+      loadReviews();
+    })();
+  </script>
+</body>
+</html>
